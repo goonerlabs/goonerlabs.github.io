@@ -1,0 +1,57 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],""]
+3:I[35094,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],"default"]
+8:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"OutletBoundary"]
+9:"$Sreact.suspense"
+4:Tb81,**Tryout** turns screenshots of an app into an interactive demo. A founder uploads screenshots, AI drafts the walkthrough, and the founder edits and publishes it. Team Helix built it in an eight-week Collabsprint Academy sprint (October to December 2026). I was the technical lead and built most of the backend. Goodness Onunwa built the first AI integration, the visitor events and the analytics. Emmanuel Olayinka built the web app and the visitor player.
+
+## The problem
+
+A founder edits a draft while an AI can write a new one. A visitor opens a public link that must stay stable. An upload goes straight to an image host, so the server cannot trust what the browser says about it. Each of these can lose work or leak data without an obvious error.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    WEB[Next.js frontend] -->|REST, session cookie| R[Routes]
+    R --> C[Controllers]
+    C --> S[Services]
+    S --> P[Repositories]
+    P --> DB[(PostgreSQL)]
+    WEB -->|signed upload| IMG[Cloudinary]
+    S -->|verify the upload| IMG
+```
+
+The API is TypeScript: Express 5, Prisma, PostgreSQL and Zod. It has four layers, and a lint rule protects the boundaries.
+
+## The hardest decision: drafts that two writers can change
+
+Each draft has a revision number. A save sends the revision that it read. If the draft changed in between, the API refuses the save instead of overwriting the other change. A new AI draft also cannot silently replace the founder's edits.
+
+## AI drafts that never block a person
+
+An AI draft can take about 20 seconds, and it sometimes fails. So the API saves a job and answers at once. A worker calls the AI, checks the answer against strict rules, and saves a draft. Publishing saves a fixed copy, and visitors only see that copy, so a published demo still works when the AI is down. The trade-off: a change is live only after the founder publishes again.
+
+## The hardest week
+
+One frontend pull request of 112 files also changed parts of the backend. It conflicted with main, and 46 tests failed on the morning of our first user test. I listed each conflict, decided each point with the team, and joined both versions on a separate branch. It went live the same day with all tests passing.
+
+## Safe retries
+
+Creating and publishing a demo need an idempotency key, so a retry on a bad connection does not make a second demo.
+
+## What I designed for
+
+- **Access.** Email and Google sign-in, httpOnly session cookies, a login limit, and an owner check on each demo.
+- **Uploads.** Signed direct uploads, with a server-side check of the result.
+- **A contract first.** An OpenAPI file that the frontend can build against, with one error format.
+- **Operation.** A merge to main deploys the API after CI passes, with a health check and rollback. Backups run daily and before each deploy.
+
+## Results
+
+I merged 48 pull requests, and the backend has 333 automated tests. The product is moving to a new server in December 2026.
+0:{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"space-y-8","children":[["$","$L2",null,{"href":"/work","className":"text-sm text-accent hover:underline","children":"← All case studies"}],["$","header",null,{"className":"space-y-5","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight sm:text-4xl","children":"Tryout"}],["$","span",null,{"className":"rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wide border-accent/40 text-accent","children":"Moving to a new server (Dec 2026) · sprint finished"}]]}],["$","dl",null,{"className":"grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card/50 p-5 text-sm sm:grid-cols-2","children":[["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Role"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Technical lead and backend engineer, Team Helix (Collabsprint Academy)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Timeline"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Oct 2026 → Dec 2026"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Chain"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"None (web product)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Scale"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"48 merged pull requests · 333 backend tests"}]]}],["$","div",null,{"className":"sm:col-span-2","children":["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Stack"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"TypeScript · Express 5 · Prisma · PostgreSQL · Zod · Vitest · Cloudinary · systemd · GitHub Actions"}]]}]}]]}],["$","div",null,{"className":"flex flex-wrap gap-1.5","children":[["$","span","Optimistic locking for drafts",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Optimistic locking for drafts"}],["$","span","AI drafts in a background job",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"AI drafts in a background job"}],["$","span","Idempotent create and publish",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Idempotent create and publish"}],["$","span","Verified signed uploads",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Verified signed uploads"}],["$","span","Automatic deploy with rollback",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Automatic deploy with rollback"}],["$","span","Daily and pre-deploy backups",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Daily and pre-deploy backups"}]]}],"$undefined"]}],["$","div",null,{"className":"border-t border-border"}],["$","$L3",null,{"children":"$4"}]]}],["$L5","$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"gcbg8k8H_3qAjqgbhVW-2"}
+5:["$","script","script-0",{"src":"/_next/static/chunks/1vx9e2bfp2-vt.js","async":true}]
+6:["$","script","script-1",{"src":"/_next/static/chunks/11omwa3zmunqn.js","async":true}]
+7:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
+a:null

@@ -1,0 +1,114 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],""]
+3:I[39756,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"default"]
+4:I[37457,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"default"]
+5:I[39640,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"default"]
+b:I[68027,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"default",1]
+:HL["/_next/static/chunks/2nyrbl4jsrsn7.css","style"]
+:HL["/_next/static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"P":null,"c":["","work","warzones",""],"q":"","i":false,"f":[[["",{"children":["work",{"children":[["slug","warzones","d",null],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2nyrbl4jsrsn7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/35vscg6w1k0zc.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3tw9ig7r35aj8.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable h-full antialiased","children":["$","body",null,{"className":"flex min-h-full flex-col","children":[["$","header",null,{"className":"sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur","children":["$","div",null,{"className":"mx-auto flex max-w-5xl items-center justify-between px-6 py-4","children":[["$","$L2",null,{"href":"/","className":"font-mono text-sm font-semibold tracking-tight","children":[["$","span",null,{"className":"text-accent","children":"~/"}],"goonerlabs"]}],["$","nav",null,{"className":"flex items-center gap-1 text-sm","children":[["$","$L2","/work",{"href":"/work","className":"rounded-md px-3 py-1.5 text-muted transition-colors hover:bg-card hover:text-foreground","children":"Work"}],["$","$L2","/live",{"href":"/live","className":"rounded-md px-3 py-1.5 text-muted transition-colors hover:bg-card hover:text-foreground","children":"Live"}],["$","$L2","/about",{"href":"/about","className":"rounded-md px-3 py-1.5 text-muted transition-colors hover:bg-card hover:text-foreground","children":"About"}]]}]]}]}],["$","main",null,{"className":"mx-auto w-full max-w-5xl flex-1 px-6 py-12","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"border-t border-border","children":["$","div",null,{"className":"mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center","children":[["$","span",null,{"children":["© ","Owolabi Adeyemi"," · Backend & Web3 Developer"]}],["$","div",null,{"className":"flex gap-4","children":[["$","a",null,{"href":"https://github.com/goonerlabs","target":"_blank","rel":"noreferrer","className":"hover:text-foreground","children":"GitHub"}],["$","a",null,{"href":"https://linkedin.com/in/owolabi-adeyemi","target":"_blank","rel":"noreferrer","className":"hover:text-foreground","children":"LinkedIn"}],["$","$L5",null,{"email":"goonerlabs@gmail.com"}]]}]]}]}]]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L6",[["$","script","script-0",{"src":"/_next/static/chunks/1vx9e2bfp2-vt.js","async":true,"nonce":"$undefined"}],"$L7"],"$L8"]}],{},null,false,null]},null,false,"$@9"]},null,false,"$@9"]},null,false,null],"$La",false]],"m":"$undefined","G":["$b",["$Lc"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"gcbg8k8H_3qAjqgbhVW-2"}
+d:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"ViewportBoundary"]
+13:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"MetadataBoundary"]
+7:["$","script","script-1",{"src":"/_next/static/chunks/11omwa3zmunqn.js","async":true,"nonce":"$undefined"}]
+8:["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]
+10:[]
+9:"$W10"
+a:["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","div",null,{"hidden":true,"children":["$","$L13",null,{"children":["$","$e",null,{"name":"Next.Metadata","children":"$L14"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+c:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2nyrbl4jsrsn7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+6:["$","article",null,{"className":"space-y-8","children":[["$","$L2",null,{"href":"/work","className":"text-sm text-accent hover:underline","children":"← All case studies"}],["$","header",null,{"className":"space-y-5","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight sm:text-4xl","children":"Warzones"}],["$","span",null,{"className":"rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wide border-accent/40 text-accent","children":"Live · Algorand mainnet"}]]}],["$","dl",null,{"className":"grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card/50 p-5 text-sm sm:grid-cols-2","children":[["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Role"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Sole backend developer"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Timeline"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Dec 2023 → Aug 2026"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Chain"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Algorand (mainnet)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Scale"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"925+ commits · 63 models · 25 controllers · 21 route groups"}]]}],["$","div",null,{"className":"sm:col-span-2","children":["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Stack"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Node · Express · MongoDB (63 models) · Redis (Socket.io adapter · Bull · Redlock) · Algorand SDK · IPFS/Pinata · PM2"}]]}]}]]}],["$","div",null,{"className":"flex flex-wrap gap-1.5","children":[["$","span","Primary + secondary marketplace",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Primary + secondary marketplace"}],["$","span","Live auctions (Redlock bid locks)",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Live auctions (Redlock bid locks)"}],["$","span","Shuffle raffles + whitelisting",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Shuffle raffles + whitelisting"}],["$","span","Soft-staking vaults + heists",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Soft-staking vaults + heists"}],["$","span","NFD / trait / rarity airdrops",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"NFD / trait / rarity airdrops"}],["$","span","5-tier rarity engine",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"5-tier rarity engine"}],["$","span","Serves 3 frontends",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Serves 3 frontends"}]]}],["$","div",null,{"className":"flex flex-wrap gap-4 text-sm","children":[["$","a","https://warzones.ghettopigeon.com",{"href":"https://warzones.ghettopigeon.com","target":"_blank","rel":"noreferrer","className":"text-accent hover:underline","children":["warzones.ghettopigeon.com"," ↗"]}],["$","a","https://market.ghettopigeon.com",{"href":"https://market.ghettopigeon.com","target":"_blank","rel":"noreferrer","className":"text-accent hover:underline","children":["market.ghettopigeon.com"," ↗"]}]]}]]}],"$L15","$L16"]}]
+17:I[35094,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],"default"]
+15:["$","div",null,{"className":"border-t border-border"}]
+18:T2041,Warzones (Ghetto Pigeons) is a full Algorand **blockchain-gaming** platform, and the single backend behind it is the largest system I've built. It puts on-chain ownership at the center of the game — **NFT-gated play**, with assets that carry **special in-game abilities** — and runs a **primary mint**, a **secondary marketplace**, **live auctions**, randomised **"shuffle" raffles**, **soft-staking vaults and heists**, a **multi-type airdrop engine**, an **in-game economy with rewards and ranks**, and a **multi-tier whitelisting system**, serving **three** separate frontends — all in one client's ecosystem — from a single codebase. I built and operated it in production for over two years.
+
+## The problem
+
+People think "NFT game" and picture a mint button. Warzones is an economy. A single player can: buy a pigeon on the **primary** store, flip it on the **secondary marketplace**, snipe one in a **timed auction**, enter a **shuffle** to win a rarer one, lock NFTs into a **vault** to soft-stake for yield, run a **heist**, climb a monthly leaderboard toward **Diamond Ballz** rank, and collect **airdrops** — and every one of those moves is a real on-chain transfer the backend has to settle exactly right.
+
+That puts three hard demands on the backend at the same time:
+
+1. **Be real-time across a cluster.** Auctions, bids, and shuffle states have to update instantly for every connected client — and the API runs as a multi-instance PM2 cluster, so a bid that lands on one instance has to reach a client connected to another.
+2. **Settle on-chain reliably.** Marketplace sales, auction payouts, staking yield, shuffle prizes, and airdrops are real Algorand transactions that must be idempotent and stay correct even when a node is slow to respond.
+3. **Stay up for years.** This isn't a demo — it's been continuously operated since 2023. The real engineering is in the incidents, the migrations, and the cost control, not the happy path.
+
+It serves **three frontends** off one backend, all part of the same client's interconnected ecosystem: the **Ghetto Warzones** creator/game dashboard, the **Ghetto Market** marketplace, and **Big Ballz**, the ecosystem's **meme-coin app** — each hitting the same models for assets, collections, pools, and rewards.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph FEs["Three frontends"]
+      GW[Ghetto Warzones dashboard]
+      GM[Ghetto Market]
+      BB[Big Ballz — meme coin]
+    end
+    subgraph API["API tier — PM2 cluster (N instances)"]
+      H[HTTP / REST]
+      S[Socket.io]
+    end
+    R[("Redis — Socket.io adapter,
+    Bull queues, Redlock, rate-limit, cache")]
+    M[("MongoDB — 63 models")]
+    IPFS[(IPFS / Pinata — NFT media on-chain)]
+    C[("Cloudinary — cached thumbnails + banners")]
+    ALGO{{Algorand mainnet}}
+
+    FEs <--> H
+    FEs <--> S
+    H --> M
+    S <--> R
+    H --> R
+    R -->|queue workers| ALGO
+    H --> ALGO
+    H -->|read cached image| C
+    H -->|whale / sale / shuffle events| DC[Discord webhooks]
+    ALGO -.->|NFT art pinned| IPFS
+```
+
+NFT media is **stored on-chain** — art is pinned to **IPFS via Pinata** and referenced by the asset itself. **Cloudinary only holds cached thumbnails** (for fast gallery lookups) **and banner images**; it is never the source of truth for an NFT. All on-chain operations happen **server-side** — clients never sign contract calls — which centralizes custody, lets me batch and retry transactions, and keeps the trust boundary in one place.
+
+## The hardest decision: real-time across a multi-instance cluster
+
+A single Node process can hold every websocket in memory and broadcast trivially. The moment you scale to a PM2 cluster for throughput and zero-downtime deploys, that breaks: a bid on instance A has to reach a client on instance B.
+
+**Decision:** put a **Redis adapter** under Socket.io so every instance shares one pub/sub fabric, and treat Redis as the source of truth for ephemeral real-time state. The tradeoff I accepted: every broadcast pays a Redis round-trip and the system now depends on Redis being healthy — so Redis became a first-class operational concern (it also backs Bull queues, **Redlock** bid locks, rate-limiting, and caching), not a "nice to have." In exchange I got horizontal scale and the ability to deploy without dropping a live auction.
+
+**On-chain settlement** runs through **Bull queue workers**, not inline request handling. Submitting an Algorand transaction inside an HTTP request couples user-facing latency to chain latency and loses the work if the request dies. Queues give me retries, backpressure, and idempotency — the request returns immediately; the worker guarantees the payout eventually lands.
+
+## The systems inside it
+
+- **Marketplace — primary + secondary.** A primary store for new mints and a secondary order book for holder-to-holder trades, with royalties and platform fees enforced server-side on every sale.
+- **Auctions.** Timed auctions with **Redlock** bid locks so two instances can't accept conflicting bids on the same lot; auto-settlement pays the winner and returns losing bids.
+- **Shuffles.** A shuffle is a randomised NFT raffle: players buy entries, and when it closes the backend draws winners and distributes the NFTs on-chain. Entry is gated by a **multi-tier whitelisting system** — by NFT/ASA holding, by **NFD segment**, or by explicit address — and paid entries are validated against **Vestige** price data.
+- **Soft-staking vaults + heists.** Holders lock NFTs and tokens into vaults to earn yield without giving up custody on-chain; "heists" are a game mechanic layered on the same pool accounting.
+- **Airdrops, many kinds.** NFD-segment airdrops (everyone holding a segment of a given NFD), **trait-pool** airdrops (weighted by NFT traits), and rarity- and address-targeted drops — all batched and settled through the queue layer.
+- **Rarity engine.** Inverse trait-frequency scoring plus a trait-count meta, classifying each NFT into five tiers — which in turn feeds the trait-weighted airdrops and Diamond Ballz ranking.
+- **NFT-gated play + special abilities.** Playing is gated by holding the project's NFTs — **Ghetto Pigeons**, **Ghetto Pigeons V2**, and **Mutant Pigeons** — all of which receive airdrops, and **Mutants carry special in-game abilities** the backend resolves at play time.
+- **Events out.** Discord **webhooks** and Socket.io events fire on sales, whale moves, auction closes, and shuffle draws.
+
+## What broke (operating it for 2+ years)
+
+The honest proof that this is a production system, not a prototype, is the incident work. Real things I designed, investigated, and fixed in the live system:
+
+- **Marketplace-sales security** — investigated and hardened the sale-settlement path against exploit conditions.
+- **Pool auto-reactivation** — reward pools that stalled now detect and reactivate themselves instead of needing a manual nudge.
+- **Orphaned-media cleanup** — a Cloudinary cleanup pipeline reclaims storage from cached thumbnails no longer referenced, controlling cost as the collection grew.
+- **Log-volume reduction** — cut operational log noise/cost after profiling what was actually useful for debugging vs. what was just expensive.
+
+## Results
+
+- **925+ commits, sole backend author**, over **~28 months of continuous production** — the longest-running backend I've operated.
+- **63 data models · 25 controllers · 21 route groups** spanning marketplace, auctions, shuffles, staking vaults, pools, whitelists, rarity, airdrops, and on-chain rewards — serving three separate frontends.
+- **Multi-instance real-time** via Socket.io + Redis adapter with Redlock bid locks and PM2 zero-downtime deploys.
+- A full **airdrop engine** (NFD-segment, trait-weighted, rarity-targeted) and a **five-tier rarity system** driving rewards and ranks.
+
+## What this demonstrates
+
+Owning a stateful, real-time, on-chain economy end-to-end for years: horizontal scaling of websockets, queue-based on-chain settlement with idempotency, a marketplace + auction + raffle + staking surface that has to stay correct to the asset, and the operational maturity to investigate incidents, restore state, and control cost in a system you can't take offline.
+16:["$","$L17",null,{"children":"$18"}]
+12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+19:I[27201,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"IconMark"]
+f:null
+14:[["$","title","0",{"children":"Warzones · goonerlabs"}],["$","meta","1",{"name":"description","content":"The blockchain-gaming backend behind a full Algorand NFT economy: NFT-gated play, a primary + secondary marketplace, live auctions, shuffle raffles, staking vaults, and a multi-type airdrop engine — three frontends in one client ecosystem, 2+ years live."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}],["$","$L19","3",{}]]

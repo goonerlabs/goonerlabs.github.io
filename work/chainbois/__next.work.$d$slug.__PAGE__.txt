@@ -1,0 +1,82 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],""]
+3:I[35094,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],"default"]
+8:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"OutletBoundary"]
+9:"$Sreact.suspense"
+4:T1a77,ChainBois is a play-to-earn military shooter built around a twist most on-chain games never solve: it's **playable with no wallet at all**. The same backend runs a **web2 path** (sign in, play, earn points — zero crypto) and a **web3 path** (own NFT soldiers and weapons, earn the capped **$BATTLE** token, level up *on-chain*, and compete in tiered tournaments), with a clean **web2 → web3 upgrade path** that carries progress across. I designed and built the whole EVM stack — the **Solidity contracts**, the **Node backend**, and the **faucet frontend** — on Avalanche Fuji testnet.
+
+## The problem
+
+Most blockchain games make the wallet a wall: no wallet, no play. That kills the funnel. ChainBois had to support both audiences at once — a casual player who just wants to shoot, and a crypto-native player who wants to own and earn — and let the first become the second without losing progress. On top of that came the usual on-chain-game hard requirements:
+
+1. **A Unity game must not talk to the blockchain.** Game developers can't be expected to implement wallet signing, gas handling, or contract calls inside Unity.
+2. **The economy must not inflate.** A P2E token that can be minted freely dies. $BATTLE had to be provably finite and self-regulating.
+3. **No player should ever pay gas, and no purchase should ever half-complete.** On-chain failures are normal; the UX can't expose them.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Unity game<br/>PC / APK] <-->|read/write state| FB[(Firebase RTDB<br/>game bridge)]
+    FE[Frontend] -->|web2 login OR wallet connect| API
+    API["Backend API (Express, PM2 cluster)"] <-->|poll every 5 min<br/>+ anti-cheat| FB
+    API --> M[(MongoDB — 21 models)]
+    API -->|ethers v6, server-side signing| AVAX{{Avalanche Fuji}}
+    subgraph Contracts["His contracts (Solidity 0.8.24, OZ v5)"]
+      AVAX --- T[BattleToken · ERC20Capped · 10M]
+      AVAX --- N[ChainBoisNFT · ERC-721 · levels 0–7 · EIP-4906]
+      AVAX --- W[WeaponNFT · ERC-721 · 8 categories]
+    end
+```
+
+**Web2 + web3 on one backend.** A web2 player's identity and progress live in Firebase/Mongo; a web3 player additionally connects a wallet and owns NFTs and $BATTLE. The backend reconciles both into the same game state, so the upgrade from web2 to web3 carries progress across instead of resetting it.
+
+**Backend-heavy blockchain.** Every on-chain operation runs server-side via ethers. The game and frontend never sign contract calls. The backend manages **five AES-256-encrypted platform wallets** (deployer, NFT store, weapon store, rewards, prize pool) and pays all transfer fees, so players experience a gasless game while the platform keeps custody and the trust boundary in one place.
+
+**Firebase as the game bridge.** Unity reads characters, weapons, and level from Firebase — never the API. The backend verifies on-chain ownership, writes the result to Firebase, polls game scores back every 5 minutes, runs anti-cheat, and persists to MongoDB. The tradeoff: a thin eventual-consistency window (the 5-minute sync) in exchange for completely decoupling the game client from both the API and the chain.
+
+## The systems inside it
+
+- **Seven game modes** and a tournament system: **7 tiers**, **5-day cycles**, automatic prize payout to winners.
+- **On-chain level-up.** Characters level **0 → 7** through army ranks (Private → Field Marshal); `setLevel` emits an **EIP-4906** `MetadataUpdate`, so the NFT's metadata and art change *on-chain* as it ranks up.
+- **An armory + minting.** Eight weapon categories, NFT and weapon **mints** (and pre-mint), with metadata pinned to IPFS.
+- **A self-regulating deflationary economy** (below).
+
+## The hardest decision: a self-regulating deflationary economy
+
+$BATTLE is an **ERC20Capped** token with a **fixed 10M supply** — no new tokens can ever be minted. That guarantee is the point, but it creates a problem: if rewards are fixed and the pool drains, the economy stalls. So I built a **dynamic tokenomics engine** that reads the rewards-pool health every 6 hours and adjusts the points→$BATTLE conversion rate and burn rate by tier:
+
+| Health tier | Pool % | $BATTLE conversion | Burn rate |
+|---|---|---|---|
+| ABUNDANT | 75%+ | 1.0× | 50% |
+| HEALTHY | 50–75% | 0.75× | 40% |
+| MODERATE | 30–50% | 0.5× | 30% |
+| SCARCE | 15–30% | 0.3× | 20% |
+| CRITICAL | <15% | 0.15× | 10% |
+
+Weapon-purchase revenue is periodically swept: part is **burned permanently**, the rest recycled to the rewards pool. The economy throttles itself toward solvency instead of relying on a fixed emission schedule I'd have to hand-tune.
+
+## What I designed for failure
+
+- **Purchase failsafe** — purchases use *atomic DB claims* so two buyers can't be sold the same NFT; a cron detects stuck purchases every 5 minutes and auto-recovers or refunds.
+- **Failed-payout retries** — tournament prize payouts that fail on-chain are retried on a schedule rather than silently lost.
+- **Wallet health** — an hourly job monitors all platform wallet balances and auto-tops-up low-gas wallets from the deployer, with Discord alerts when the deployer itself runs low.
+- **Platform audit** — a daily solvency check reconciles on-chain ownership against the database and flags discrepancies.
+- **Anti-cheat** — score-plausibility checks, velocity limits, daily earning caps, threat scoring, and a ban system protect competitive integrity before scores convert to tokens.
+
+All of it is covered by a **258-test suite**, with **10 cron jobs** running the automated economy (score sync, tournaments, purchase failsafe, failed-payout retry, tokenomics sweep, wallet health, platform audit, inventory replenish, and more).
+
+## Results
+
+- A full EVM stack — **3 contracts, 21 models, 50+ endpoints, 10 crons, 258 tests** — built from scratch, with a **web2 + web3 hybrid** game path.
+- **ERC20Capped + dual ERC-721 + EIP-4906** dynamic metadata (on-chain level-ups re-pin art and emit `BatchMetadataUpdate`), server-side custody across five encrypted wallets, and a self-balancing token economy.
+- The **testnet-faucet frontend** too (vanilla JS, ethers v6, **EIP-6963** multi-wallet discovery + **EIP-3085** auto-add-Fuji): a one-click "starter pack" (2 NFTs + 8 weapons + 1,000 $BATTLE per wallet, one-per-wallet enforced) — so ChainBois is a full-stack build I own contract → API → UI.
+
+## What this demonstrates
+
+EVM fluency end-to-end: smart-contract design with OpenZeppelin v5, server-side transaction orchestration with ethers v6, a non-trivial self-regulating tokenomics system, a genuine web2+web3 hybrid that widens the funnel, and the failure-handling (atomic claims, retries, auto-funding, audits, 258 tests) that separates a payable on-chain economy from a demo.
+0:{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"space-y-8","children":[["$","$L2",null,{"href":"/work","className":"text-sm text-accent hover:underline","children":"← All case studies"}],["$","header",null,{"className":"space-y-5","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight sm:text-4xl","children":"ChainBois"}],["$","span",null,{"className":"rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wide border-yellow-500/40 text-yellow-400","children":"Avalanche Fuji testnet"}]]}],["$","dl",null,{"className":"grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card/50 p-5 text-sm sm:grid-cols-2","children":[["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Role"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Smart contracts + backend + faucet frontend"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Timeline"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Sep 2025 → Mar 2026"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Chain"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Avalanche Fuji (testnet)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Scale"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"73 commits · 3 contracts · 21 models · 50+ endpoints · 10 crons · 258 tests"}]]}],["$","div",null,{"className":"sm:col-span-2","children":["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Stack"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Solidity 0.8.24 · OpenZeppelin v5 · Hardhat · ethers v6 · Node/Express · MongoDB (21 models) · Firebase RTDB · PM2"}]]}]}]]}],["$","div",null,{"className":"flex flex-wrap gap-1.5","children":[["$","span","Web2 + web3 hybrid (play with no wallet)",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Web2 + web3 hybrid (play with no wallet)"}],["$","span","7 game modes + tiered tournaments",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"7 game modes + tiered tournaments"}],["$","span","On-chain level-up (EIP-4906)",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"On-chain level-up (EIP-4906)"}],["$","span","ERC20Capped self-regulating economy",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"ERC20Capped self-regulating economy"}],["$","span","5 AES-encrypted platform wallets",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"5 AES-encrypted platform wallets"}],["$","span","One-click testnet starter-pack faucet",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"One-click testnet starter-pack faucet"}]]}],"$undefined"]}],["$","div",null,{"className":"border-t border-border"}],["$","$L3",null,{"children":"$4"}]]}],["$L5","$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"gcbg8k8H_3qAjqgbhVW-2"}
+5:["$","script","script-0",{"src":"/_next/static/chunks/1vx9e2bfp2-vt.js","async":true}]
+6:["$","script","script-1",{"src":"/_next/static/chunks/11omwa3zmunqn.js","async":true}]
+7:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
+a:null

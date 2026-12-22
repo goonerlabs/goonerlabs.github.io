@@ -1,0 +1,75 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],""]
+3:I[35094,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],"default"]
+8:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"OutletBoundary"]
+9:"$Sreact.suspense"
+4:T18f1,ViewReward is **advertising with profit-sharing**. Projects pay to advertise their products on the platform; a share of that ad revenue is paid back to the **viewers** who spend their attention on the ads. Users check in, watch the adverts, and claim a reward for their time — and on top of that sits a large airdrop and staking layer. Money moves in both directions on Algorand, which makes the backend's real job being the trustworthy referee between advertisers, viewers, and the ledger.
+
+## The problem
+
+The core economic loop is: an advertiser funds an ad campaign → users view it → the platform pays viewers out of the campaign's proceeds → the platform keeps a margin. Every edge of that loop touches money on Algorand, and **you cannot trust anything the client tells you about a payment.** An advertiser claiming "I funded the campaign" or a user claiming "I'm eligible to claim" has to be proven against the chain. And any pool that pays people for an action is a magnet for **Sybil farming** — one person running hundreds of wallets to drain a reward.
+
+So the backend has to: verify advertiser funding on-chain before a campaign goes live, meter and pay viewers fairly without being drained, run a sprawling **airdrop** and **staking** layer with the same trust guarantees, and reconcile the platform's own take — all while staying adversarial-by-default.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    ADV[Advertiser] -->|"3-step funded campaign"| AC[Ad / airdrop controller]
+    AC -->|verify each txID on-chain| ALGO{{Algorand}}
+    AC --> GB[(Go-between / temp wallet)]
+    AC --> M[(MongoDB — 36 models)]
+    V[Viewer] -->|check in · view ad · claim| CL[Claim controller]
+    CL -->|cooldown + rate-limit + caps + Sybil check| M
+    CL -->|reward transfer| ALGO
+    subgraph Stake["Staking layer"]
+      ST[Token · NFT · VIP-key · APR pools]
+    end
+    V --> Stake
+    subgraph Background["Bull workers + 9 crons"]
+      LC[Lifecycle: pending → active → inactive → expired]
+      RF[Auto-refund remaining ALGO + tokens]
+      SY[Funding-graph Sybil clustering]
+    end
+    Background --> M
+    Background --> ALGO
+```
+
+Auth is **wallet-based**: a user logs in with their Algorand address and gets a short-lived JWT access token plus a refresh token in an **httpOnly cookie**, with silent refresh every few minutes — so the access token stays out of JavaScript's reach while sessions stay seamless.
+
+## The hardest decision: prove every payment against the ledger, then defend the pool
+
+Two design choices define this system, and both come from the same principle — **never trust a self-reported payment, and never assume a claimer is who they say they are.**
+
+**A 3-step, on-chain-verified funding flow.** Creating a funded campaign or airdrop isn't one request — it's a **three-step state machine**, each step gated on a transaction the backend independently verifies on-chain:
+
+1. **Create (pending)** → the backend returns a dedicated **go-between wallet** for the advertiser to fund.
+2. **Fund + opt-in** → the advertiser sends ALGO (to cover transfers, opt-ins, and minimum-balance) and submits the **txID**; the backend verifies it on-chain before opting the wallet into the asset.
+3. **Stock + activate** → the advertiser transfers the reward assets and submits that txID; the backend verifies it, then flips the campaign to *active*.
+
+It's more stateful than a one-click flow and introduces a custodial go-between wallet — I accepted that because it's the only honest way to do it: every value-moving step is confirmed against the ledger before the system commits, so an advertiser can't activate an unfunded campaign and the platform never fronts assets it hasn't received.
+
+**An on-chain transitive Sybil-detection engine** — the deepest defense. One person spinning up hundreds of wallets to farm a single reward pool is the canonical attack. I built an engine that traces **funding graphs** across Algorand accounts — following who funded whom, transitively — to cluster wallets that share an origin and exclude the cluster before payout. It reasons about the public ledger, not just per-request rate limits, so it catches coordinated farming that looks innocent one wallet at a time.
+
+## What I built around that core
+
+- **A deep airdrop layer.** Multiple airdrop types — ASA, ALGO, NFT reserve-claim, video-verified, and sponsor-funded — plus reusable **templates**, all running through the same on-chain-verified funding and lifecycle machinery, with **NFD-segment** distribution for targeting holders of a given NFD.
+- **Four staking variants.** Token staking, NFT staking, VIP-key pools, and APR pools — each with its own accrual and custody rules, backed by vault wallets.
+- **Drain-resistant claims.** Claims are rate-limited and bounded by per-day user caps and 24-hour cooldowns, so a popular reward can't be emptied by rapid or scripted claiming.
+- **Automated financial lifecycle.** Cron workers move campaigns through pending → active → inactive → expired and, when one ends, **automatically refund the remaining ALGO and tokens** to the advertiser (handling opt-in/opt-out and minimum-balance edge cases on-chain).
+- **Revenue integrity.** Configurable fees, tracked unclaimed balances, and per-ASA revenue accounting, so the platform's take is reconcilable.
+
+## Results
+
+- **825 commits, sole author (~26k LOC)** — among my largest and longest-running backends — over 2 years (Aug 2023 – Aug 2025), on a PM2 cluster with Redlock concurrency.
+- **36 models · 18 controllers · 205 endpoints · 9 cron workers** covering ad campaigns, viewer rewards, airdrops, four staking variants, vaults, fees, and revenue.
+- An **on-chain transitive Sybil-detection engine** (funding-graph clustering) plus a funding flow where **every value-moving step is verified on-chain** before the system commits — the properties that make a multi-party reward platform safe to run.
+
+## What this demonstrates
+
+Designing for an adversarial environment: a two-sided value loop (advertisers fund, viewers earn) with trustless multi-step settlement verified against the ledger, Sybil-resistant payouts that reason about the public chain, an automated financial lifecycle with on-chain refunds, and secure session handling — the backend discipline that fintech and on-chain-settlement roles screen for.
+0:{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"space-y-8","children":[["$","$L2",null,{"href":"/work","className":"text-sm text-accent hover:underline","children":"← All case studies"}],["$","header",null,{"className":"space-y-5","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight sm:text-4xl","children":"ViewReward"}],["$","span",null,{"className":"rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wide border-accent/40 text-accent","children":"Live · Algorand"}]]}],["$","dl",null,{"className":"grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card/50 p-5 text-sm sm:grid-cols-2","children":[["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Role"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Sole backend developer (~26k LOC)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Timeline"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Aug 2023 → Aug 2025 (2 yr)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Chain"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Algorand"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Scale"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"825 commits · 36 models · 18 controllers · 205 endpoints · 9 crons"}]]}],["$","div",null,{"className":"sm:col-span-2","children":["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Stack"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Node · Express · MongoDB (36 models) · Redis (Bull · Redlock) · Algorand SDK · PM2 (cluster)"}]]}]}]]}],["$","div",null,{"className":"flex flex-wrap gap-1.5","children":[["$","span","Advertise → view → earn loop",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Advertise → view → earn loop"}],["$","span","On-chain transitive Sybil engine",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"On-chain transitive Sybil engine"}],["$","span","3-step on-chain-verified funding",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"3-step on-chain-verified funding"}],["$","span","4 staking variants + vaults",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"4 staking variants + vaults"}],["$","span","Multi-type airdrops + NFD targeting",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Multi-type airdrops + NFD targeting"}],["$","span","Automated lifecycle + on-chain refunds",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Automated lifecycle + on-chain refunds"}]]}],["$","div",null,{"className":"flex flex-wrap gap-4 text-sm","children":[["$","a","https://viewreward.app",{"href":"https://viewreward.app","target":"_blank","rel":"noreferrer","className":"text-accent hover:underline","children":["viewreward.app"," ↗"]}]]}]]}],["$","div",null,{"className":"border-t border-border"}],["$","$L3",null,{"children":"$4"}]]}],["$L5","$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"gcbg8k8H_3qAjqgbhVW-2"}
+5:["$","script","script-0",{"src":"/_next/static/chunks/1vx9e2bfp2-vt.js","async":true}]
+6:["$","script","script-1",{"src":"/_next/static/chunks/11omwa3zmunqn.js","async":true}]
+7:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
+a:null

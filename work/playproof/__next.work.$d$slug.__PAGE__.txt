@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],""]
+3:I[35094,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],"default"]
+8:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"OutletBoundary"]
+9:"$Sreact.suspense"
+4:T51d,**PlayProof** is a paid-testing marketplace, and my Software Engineering project at Lead City University. Developers pay for private feedback on a game or an app. I build it with AI coding agents, with tests as the gate. No real money moves: payments are simulated.
+
+## The problem
+
+A small developer needs real testers, and a tester needs to know that approved work gets paid. PlayProof never pays for public store reviews, because store rules forbid that.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    W[Next.js web app] -->|session on the server| A[Express API]
+    A --> S[Services]
+    S --> D[(PostgreSQL)]
+    S --> L[Append-only ledger]
+    S --> Q[Quality score]
+```
+
+## The hardest decision: money as records
+
+The ledger only adds lines. It never changes or deletes one. The reward moves into escrow when the developer funds a task, to the tester after approval, and back to the developer when the task closes. The sum of all lines is always zero.
+
+## What I designed for
+
+- **Fair ranking.** Each rating changes the quality score of a tester, and the score orders the applicants.
+- **Safe sessions.** Tokens stay in httpOnly cookies, so page scripts cannot read them.
+
+## Results
+
+101 backend tests and one full browser test that covers both roles. Real payments and admin pages are not built yet.
+0:{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"space-y-8","children":[["$","$L2",null,{"href":"/work","className":"text-sm text-accent hover:underline","children":"← All case studies"}],["$","header",null,{"className":"space-y-5","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight sm:text-4xl","children":"PlayProof"}],["$","span",null,{"className":"rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wide border-yellow-500/40 text-yellow-400","children":"Early version"}]]}],["$","dl",null,{"className":"grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card/50 p-5 text-sm sm:grid-cols-2","children":[["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Role"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Owner and developer (postgraduate project)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Timeline"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Dec 2026"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Chain"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"None (web product)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Scale"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"29 API routes · 101 backend tests · one full browser test"}]]}],["$","div",null,{"className":"sm:col-span-2","children":["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Stack"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"TypeScript · Express 5 · Prisma · PostgreSQL · Zod · Next.js · Vitest · Playwright"}]]}]}]]}],["$","div",null,{"className":"flex flex-wrap gap-1.5","children":[["$","span","Append-only escrow ledger",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Append-only escrow ledger"}],["$","span","Quality score that ranks applicants",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Quality score that ranks applicants"}],["$","span","Tokens kept in httpOnly cookies",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Tokens kept in httpOnly cookies"}],["$","span","Private feedback only, no store reviews",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Private feedback only, no store reviews"}]]}],"$undefined"]}],["$","div",null,{"className":"border-t border-border"}],["$","$L3",null,{"children":"$4"}]]}],["$L5","$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"gcbg8k8H_3qAjqgbhVW-2"}
+5:["$","script","script-0",{"src":"/_next/static/chunks/1vx9e2bfp2-vt.js","async":true}]
+6:["$","script","script-1",{"src":"/_next/static/chunks/11omwa3zmunqn.js","async":true}]
+7:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
+a:null

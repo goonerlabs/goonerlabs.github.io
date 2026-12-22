@@ -1,0 +1,56 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],""]
+3:I[35094,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],"default"]
+8:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"OutletBoundary"]
+9:"$Sreact.suspense"
+4:T105e,Ghetto Warzones is the **playable client** for the Warzones platform — a blockchain-integrated multiplayer FPS shipped to the Google Play Store and PC. My role was the layer that turns a commercial FPS base into a *shipped, on-chain, networked product*: the blockchain + auth + backend integration, the multiplayer wiring, and the entire build-and-publish pipeline. It's the visible, playable front of a product whose backend I also built.
+
+> **Honest scope:** the game is built on **MFPS 2.0**, a commercial Unity FPS framework — I did not author an FPS engine from scratch. My work is the integration layer (Firebase auth, on-chain NFT verification, live-backend sync), the networking, and the release engineering that got it onto app stores and kept it shippable.
+
+## The problem
+
+Warzones already had a production backend — but a backend isn't a game. The platform needed an actual **playable client**: a multiplayer FPS that authenticates real users, verifies their on-chain NFT ownership, talks to the live backend, and ships to Google Play and PC. That's a different discipline from API work — Unity, real-time netcode, mobile build constraints, app-store compliance, and multi-gigabyte binary asset management. Owning it is what makes me a **full-vertical** contributor on this product rather than only the backend.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph Client["Unity client (MFPS 2.0 base)"]
+      GP[Gameplay + addons]
+      INT[Custom integration layer:<br/>Firebase auth · blockchain · API]
+    end
+    GP <-->|matchmaking + sync| PUN[Photon PUN2<br/>relay/rooms]
+    INT -->|auth| FB[(Firebase Auth + RTDB)]
+    INT -->|NFT ownership check| ALGO{{Algorand}}
+    INT -->|player state, economy| API[Production backend]
+    BUILD[Build pipeline] -->|signed .aab| PLAY[Google Play]
+    BUILD -->|Windows Standalone| PC[PC download]
+```
+
+The client's custom scripts bridge three external systems — **Firebase** for auth/session, **Algorand** for NFT verification, and the **production backend** I wrote — so a player's on-chain assets and progression stay consistent between the game and the platform. Multiplayer runs over **Photon PUN2** (rooms, matchmaking, relay).
+
+## The hardest part: actually shipping it
+
+Anyone can run a Unity project in the editor. The real work — the bulk of my commits — was getting it out the door and keeping it shippable:
+
+- **Mobile build pipeline.** Produced signed Android **`.aab`** bundles for Google Play (managing the signing keystore as a guarded artifact) and a Windows Standalone PC build.
+- **Size optimization.** App-bundle size is a hard Play-Store constraint; I cut the build down (~**261 MB → ~195 MB**) through texture/asset optimization, with a build report to verify what shrank.
+- **Security patching under a deadline.** Shipped patched build variants to remediate a Unity Android vulnerability (**CVE-2025-59489**) ahead of a hard Google Play security deadline — the difference between the app staying live or being pulled.
+- **Reproducibility.** Wrote build/setup guides (getting-started, Unity upgrade + publish, Photon setup, auth-UI wiring, version control) and a codebase map, so the build is a documented process, not tribal knowledge.
+- **Large-binary version control.** Managed a **~4.5 GB Git LFS** repo so heavy Unity assets stay versioned without wrecking history.
+
+## Results
+
+- A **blockchain-integrated multiplayer FPS** taken from base framework to **published Android `.aab` + PC builds**.
+- On-chain NFT verification, Firebase auth, and live-backend integration wired into the client.
+- Survived a Play-Store **security deadline** via patched builds (CVE-2025-59489); size-optimized for distribution.
+- The **playable front of a full vertical** I carried on this product: backend → game client → app-store release.
+
+## What this demonstrates
+
+The thing a backend portfolio usually can't show: a **shipped, visual, playable product**. It proves range — Unity + real-time multiplayer netcode + mobile release engineering + security compliance — on top of the on-chain backend depth, and the ownership to carry one product across every layer from backend to app store.
+0:{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"space-y-8","children":[["$","$L2",null,{"href":"/work","className":"text-sm text-accent hover:underline","children":"← All case studies"}],["$","header",null,{"className":"space-y-5","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight sm:text-4xl","children":"Ghetto Warzones"}],["$","span",null,{"className":"rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wide border-accent/40 text-accent","children":"Shipped · Google Play + PC"}]]}],["$","dl",null,{"className":"grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card/50 p-5 text-sm sm:grid-cols-2","children":[["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Role"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Integration & release engineer"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Timeline"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Apr 2026 → Aug 2026"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Chain"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Algorand"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Scale"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"63 commits · signed .aab + Windows build · ~4.5 GB Git LFS"}]]}],["$","div",null,{"className":"sm:col-span-2","children":["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Stack"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Unity 2022.3 LTS · MFPS 2.0 · Photon PUN2 · Firebase Auth/RTDB · Algorand NFT verification"}]]}]}]]}],["$","div",null,{"className":"flex flex-wrap gap-1.5","children":[["$","span","Blockchain + auth + backend integration",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Blockchain + auth + backend integration"}],["$","span","Photon PUN2 multiplayer wiring",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Photon PUN2 multiplayer wiring"}],["$","span","Signed Android .aab + PC build pipeline",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Signed Android .aab + PC build pipeline"}],["$","span","Size cut 261 MB → 195 MB",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Size cut 261 MB → 195 MB"}],["$","span","CVE-2025-59489 security patch",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"CVE-2025-59489 security patch"}]]}],"$undefined"]}],["$","div",null,{"className":"border-t border-border"}],["$","$L3",null,{"children":"$4"}]]}],["$L5","$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"gcbg8k8H_3qAjqgbhVW-2"}
+5:["$","script","script-0",{"src":"/_next/static/chunks/1vx9e2bfp2-vt.js","async":true}]
+6:["$","script","script-1",{"src":"/_next/static/chunks/11omwa3zmunqn.js","async":true}]
+7:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
+a:null

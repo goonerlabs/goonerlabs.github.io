@@ -1,0 +1,40 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],""]
+3:I[35094,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js","/_next/static/chunks/1vx9e2bfp2-vt.js","/_next/static/chunks/11omwa3zmunqn.js"],"default"]
+8:I[97367,["/_next/static/chunks/35vscg6w1k0zc.js","/_next/static/chunks/3tw9ig7r35aj8.js"],"OutletBoundary"]
+9:"$Sreact.suspense"
+4:T46e,**DocuChat** will let a user upload documents and ask questions about them. It is the capstone of the Mastering Backend AI Engineering bootcamp. The production base is done. Retrieval and the agent are the next part.
+
+## The problem
+
+Document processing is slow, and it depends on outside services that fail. The API must stay fast, safe and easy to inspect while that work happens in the background.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    C[Client] --> R[Routes and controllers]
+    R --> S[Services]
+    S --> P[Repositories]
+    P --> D[(PostgreSQL)]
+    S --> Q[BullMQ queue]
+    Q --> W[Worker]
+    S --> K[(Redis cache)]
+```
+
+## What I designed for
+
+- **Access.** Roles and permissions, and a 404 for another user's data.
+- **Background work.** Idempotent jobs, exponential backoff and a dead-letter queue.
+- **Outside services.** Timeouts, retries and a circuit breaker.
+- **Protection.** Sliding-window rate limits, input cleaning and secret scrubbing in logs.
+- **Observability.** Correlation IDs in each log line and job, and Prometheus metrics.
+
+## Results
+
+150 tests, with CI on GitHub Actions. The code is public.
+0:{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"space-y-8","children":[["$","$L2",null,{"href":"/work","className":"text-sm text-accent hover:underline","children":"← All case studies"}],["$","header",null,{"className":"space-y-5","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","h1",null,{"className":"text-3xl font-bold tracking-tight sm:text-4xl","children":"DocuChat"}],["$","span",null,{"className":"rounded-full border px-2.5 py-0.5 text-[11px] uppercase tracking-wide border-yellow-500/40 text-yellow-400","children":"In development"}]]}],["$","dl",null,{"className":"grid gap-x-8 gap-y-4 rounded-xl border border-border bg-card/50 p-5 text-sm sm:grid-cols-2","children":[["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Role"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Developer (bootcamp capstone)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Timeline"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"Nov 2026 → present"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Chain"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"None (web product)"}]]}],["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Scale"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"150 tests · four layers · GitHub Actions CI"}]]}],["$","div",null,{"className":"sm:col-span-2","children":["$","div",null,{"children":[["$","dt",null,{"className":"font-mono text-[11px] uppercase tracking-wider text-muted","children":"Stack"}],["$","dd",null,{"className":"mt-0.5 text-foreground/85","children":"TypeScript · Express 5 · Prisma · PostgreSQL · Redis · BullMQ · opossum · Prometheus · Vitest"}]]}]}]]}],["$","div",null,{"className":"flex flex-wrap gap-1.5","children":[["$","span","Role-based access with an audit log",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Role-based access with an audit log"}],["$","span","Idempotent jobs and a dead-letter queue",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Idempotent jobs and a dead-letter queue"}],["$","span","Sliding-window rate limits",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Sliding-window rate limits"}],["$","span","Circuit breaker and signed webhooks",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Circuit breaker and signed webhooks"}],["$","span","Correlation IDs in logs and jobs",{"className":"rounded-md border border-accent/25 bg-accent-dim/40 px-2 py-1 text-xs text-foreground/80","children":"Correlation IDs in logs and jobs"}]]}],["$","div",null,{"className":"flex flex-wrap gap-4 text-sm","children":[["$","a","https://github.com/goonerlabs/docuchat",{"href":"https://github.com/goonerlabs/docuchat","target":"_blank","rel":"noreferrer","className":"text-accent hover:underline","children":["github.com/goonerlabs/docuchat"," ↗"]}]]}]]}],["$","div",null,{"className":"border-t border-border"}],["$","$L3",null,{"children":"$4"}]]}],["$L5","$L6"],"$L7"]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"gcbg8k8H_3qAjqgbhVW-2"}
+5:["$","script","script-0",{"src":"/_next/static/chunks/1vx9e2bfp2-vt.js","async":true}]
+6:["$","script","script-1",{"src":"/_next/static/chunks/11omwa3zmunqn.js","async":true}]
+7:["$","$L8",null,{"children":["$","$9",null,{"name":"Next.MetadataOutlet","children":"$@a"}]}]
+a:null
